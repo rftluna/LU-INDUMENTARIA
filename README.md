@@ -48,4 +48,6 @@ npm run dev
 2. En <https://vercel.com/new> importá el repo.
 3. Nombrá el proyecto `luindumentaria` (así la dirección queda luindumentaria.vercel.app) y agregá las variables `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` y hacé deploy.
 
+Las funciones del servidor corren en Oregon (`pdx1`, fijado en `vercel.json`), la misma zona que la base de Supabase (us-west-2). Si la base se muda de región, cambiá también ese valor.
+
 > Nota: proyecto de portfolio, no procesa pagos reales. Imágenes de [Unsplash](https://unsplash.com).
