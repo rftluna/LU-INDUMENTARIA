@@ -1,3 +1,16 @@
+/**
+ * Datos del titular que exige mostrar la ley (Ley 24.240 y Disp. 954/2025): razón social o nombre, CUIT
+ * y el enlace del QR "Data Fiscal" de ARCA. Se cargan en Vercel → Settings → Environment Variables.
+ * Si faltan, el sitio funciona igual y simplemente no se muestran.
+ */
+export const TITULAR = {
+  nombre: process.env.NEXT_PUBLIC_TITULAR ?? "",
+  cuit: process.env.NEXT_PUBLIC_CUIT ?? "",
+  // Domicilio legal o comercial (Lu no tiene local a la calle)
+  domicilio: process.env.NEXT_PUBLIC_DOMICILIO ?? "",
+  dataFiscalUrl: process.env.NEXT_PUBLIC_DATA_FISCAL_URL ?? "",
+};
+
 export const STORE = {
   name: "Lu Indumentaria",
   shortName: "Lu",
