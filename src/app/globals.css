@@ -11,17 +11,11 @@ body {
 }
 
 /* ---------- Presentación al entrar (components/intro-portada.tsx) ----------
-   Solo se muestra si layout.tsx marca <html data-intro="intro">. Si la marca es "visto"
-   (ya se vio en esta pestaña, o se tocó Saltar) o no hay JavaScript, no ocupa lugar. */
+   Se muestra en cada visita a la portada. Al terminar, el componente la quita del todo. */
 #intro-portada {
-  display: none;
-}
-
-html[data-intro="intro"] #intro-portada {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: block;
   overflow: hidden;
   background: #0b0b0b;
   color: #fff;
@@ -29,12 +23,8 @@ html[data-intro="intro"] #intro-portada {
   animation: intro-salir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.7s both;
 }
 
-html[data-intro="intro"] body {
-  overflow: hidden;
-}
-
 /* Velo suave sobre las fotos: la marca se lee aunque la foto sea blanca */
-html[data-intro="intro"] #intro-portada::before {
+#intro-portada::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -179,7 +169,7 @@ html[data-intro="intro"] #intro-portada::before {
 
 /* Movimiento reducido: sin desplazamientos ni zoom; la presentación se funde sola */
 @media (prefers-reduced-motion: reduce) {
-  html[data-intro="intro"] #intro-portada {
+  #intro-portada {
     animation: intro-fundido 0.5s ease 1.6s both;
   }
 

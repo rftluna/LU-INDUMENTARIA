@@ -17,14 +17,14 @@ function elegirAlAzar(lista: string[], n: number): string[] {
 }
 
 /**
- * Presentación al entrar al sitio: columnas de ropa urbana que suben una por una, el nombre de
- * la tienda y una salida hacia arriba. Todo el movimiento es CSS (ver globals.css, "Presentación").
- * Se muestra una vez por pestaña: la marca `data-intro` la pone el script de layout.tsx antes de
- * pintar la página, así que la presentación nunca aparece en blanco ni en las visitas siguientes.
+ * Presentación al entrar a la portada: columnas de ropa urbana que suben una por una, el nombre
+ * de la tienda y una salida hacia arriba. Se muestra en cada visita a la portada (ver page.tsx).
+ * Todo el movimiento es CSS (ver globals.css, "Presentación al entrar").
  */
 export function IntroPortada() {
   // Una foto por tarjeta; las tarjetas pares son de hombre y las impares de mujer.
   const [fotos, setFotos] = useState<(string | undefined)[]>([]);
+  const [abierta, setAbierta] = useState(true);
 
   useEffect(() => {
     // Se elige al azar solo en el navegador, después de cargar: el servidor no puede saberlo.
@@ -35,20 +35,20 @@ export function IntroPortada() {
         return elegirAlAzar(lista, 3)[Math.floor(i / 2)];
       }),
     );
-    try {
-      sessionStorage.setItem("lu-intro", "1");
-    } catch {
-      // Sin almacenamiento: la presentación puede volver a aparecer, no pasa nada grave.
-    }
   }, []);
 
-  const saltar = () => {
-    document.documentElement.setAttribute("data-intro", "visto");
-  };
+  // Al terminar la animación (o al tocar Saltar) se quita del todo: la página queda libre.
+  if (!abierta) return null;
 
   return (
-    <section id="intro-portada" aria-label="Presentación de la tienda">
-      <button type="button" className="intro-saltar" onClick={saltar}>
+    <section
+      id="intro-portada"
+      aria-label="Presentación de la tienda"
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) setAbierta(false);
+      }}
+    >
+      <button type="button" className="intro-saltar" onClick={() => setAbierta(false)}>
         Saltar
       </button>
 

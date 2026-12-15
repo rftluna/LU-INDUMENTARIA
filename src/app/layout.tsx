@@ -5,8 +5,6 @@ import { CartProvider } from "@/components/cart-provider";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CookieBanner, WhatsAppButton } from "@/components/extras";
-import { IntroPortada } from "@/components/intro-portada";
-import { HAY_PRESENTACION } from "@/lib/intro-fotos";
 import { getCategories } from "@/lib/data";
 import { SITE_URL, STORE } from "@/lib/config";
 
@@ -37,17 +35,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="es" className={`${sans.variable} ${logo.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        {HAY_PRESENTACION && (
-          <>
-            {/* Antes de pintar la página: decide si se muestra la presentación de inicio (una vez por pestaña) */}
-            <script
-              dangerouslySetInnerHTML={{
-                __html: 'try{document.documentElement.setAttribute("data-intro",sessionStorage.getItem("lu-intro")?"visto":"intro")}catch(e){document.documentElement.setAttribute("data-intro","intro")}',
-              }}
-            />
-            <IntroPortada />
-          </>
-        )}
         <CartProvider>
           <Header categories={categories} />
           <main className="flex-1">{children}</main>
