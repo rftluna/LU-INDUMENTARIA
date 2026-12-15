@@ -11,51 +11,49 @@ body {
 }
 
 /* ---------- Presentación al entrar (components/intro-portada.tsx) ----------
-   Se muestra en cada visita a la portada. Al terminar, el componente la quita del todo. */
+   Las tarjetas se mueven con JavaScript (ver el componente). Aquí están el fondo, el logo,
+   el botón Saltar y la salida hacia arriba. Se muestra en cada visita a la portada. */
 #intro-portada {
+  --w: clamp(84px, 14vmin, 170px); /* ancho de cada tarjeta */
   position: fixed;
   inset: 0;
   z-index: 100;
   overflow: hidden;
   background: #0b0b0b;
   color: #fff;
-  /* La presentación sube y desaparece al final de la animación */
-  animation: intro-salir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.7s both;
+  /* Al terminar, la presentación sube y desaparece */
+  animation: intro-salir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 3.2s both;
 }
 
-/* Velo suave sobre las fotos: la marca se lee aunque la foto sea blanca */
+/* Fondo: más oscuro hacia los bordes, así el logo se lee en el centro */
 #intro-portada::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.7));
   pointer-events: none;
 }
 
-.intro-grilla {
+.intro-orbita {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 4px;
-  padding: 4px;
-}
-
-@media (min-width: 768px) {
-  .intro-grilla {
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: 1fr;
-  }
+  z-index: 1;
 }
 
 .intro-tarjeta {
-  position: relative;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: calc(var(--w) * 1.3);
   margin: 0;
   overflow: hidden;
+  border-radius: 10px;
   background: #1a1a1a;
-  animation: intro-sube 0.9s cubic-bezier(0.76, 0, 0.24, 1) calc(0.15s + var(--i) * 0.09s) both;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 .intro-tarjeta::after {
@@ -69,19 +67,17 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: intro-zoom 3.2s cubic-bezier(0.2, 0.6, 0.2, 1) 0.15s both;
 }
 
 .intro-etiqueta {
   position: absolute;
-  left: 10px;
-  bottom: 12px;
+  left: 8px;
+  bottom: 10px;
   z-index: 1;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  animation: intro-aparece 0.6s ease 1.1s both;
 }
 
 .intro-marca {
@@ -99,7 +95,7 @@ body {
   font-family: var(--font-logo);
   font-size: clamp(5rem, 22vw, 12rem);
   line-height: 0.9;
-  animation: intro-marca 1s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both;
+  animation: intro-marca 1s cubic-bezier(0.2, 0.8, 0.2, 1) 1s both;
 }
 
 .intro-marca-linea {
@@ -107,7 +103,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.55em;
   text-transform: uppercase;
-  animation: intro-aparece 0.8s ease 1.6s both;
+  animation: intro-aparece 0.8s ease 1.4s both;
 }
 
 .intro-saltar {
@@ -137,16 +133,6 @@ body {
   outline-offset: 3px;
 }
 
-@keyframes intro-sube {
-  from { transform: translateY(105%); }
-  to { transform: none; }
-}
-
-@keyframes intro-zoom {
-  from { transform: scale(1.25); }
-  to { transform: scale(1); }
-}
-
 @keyframes intro-aparece {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -167,15 +153,12 @@ body {
   to { opacity: 0; visibility: hidden; }
 }
 
-/* Movimiento reducido: sin desplazamientos ni zoom; la presentación se funde sola */
+/* Movimiento reducido: las tarjetas quedan fijas en los anillos y la presentación se funde */
 @media (prefers-reduced-motion: reduce) {
   #intro-portada {
     animation: intro-fundido 0.5s ease 1.6s both;
   }
 
-  .intro-tarjeta,
-  .intro-foto,
-  .intro-etiqueta,
   .intro-marca-nombre,
   .intro-marca-linea,
   .intro-saltar {
